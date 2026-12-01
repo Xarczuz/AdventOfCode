@@ -5,19 +5,21 @@ import util.TimeUtil;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class Day1 {
     public static void main(String[] args) throws IOException, URISyntaxException {
         List<String> l = FileUtil.readfile(adventOfCode.Year2026.Day1.class);
         List<String> l2 = FileUtil.readfileExempel(adventOfCode.Year2026.Day1.class);
         TimeUtil.startTime();
-        oneStar(l);
         oneStar(l2);
+        oneStar(l);
         TimeUtil.endTime();
         TimeUtil.startTime();
-        twoStar(l);
         twoStar(l2);
+        twoStar(l);
         TimeUtil.endTime();
     }
 
@@ -35,18 +37,18 @@ public class Day1 {
     }
 
     private static ArrayList<Ids> getCommonIds(List<String> l) {
-        LinkedHashMap<String, Integer> stringIntegerHashMap = new LinkedHashMap<>();
-
+        int[] ints = new int[1000];
         for (String s : l) {
-            if (stringIntegerHashMap.containsKey(s)) {
-                stringIntegerHashMap.compute(s, (k, i) -> i + 1);
-            } else {
-                stringIntegerHashMap.put(s, 1);
-            }
+            int id = Integer.parseInt(s);
+            ints[id]++;
         }
         ArrayList<Ids> commonIds = new ArrayList<>();
-        for (Map.Entry<String, Integer> stringIntegerEntry : stringIntegerHashMap.entrySet()) {
-            commonIds.add(new Ids(Long.parseLong(stringIntegerEntry.getKey()), stringIntegerEntry.getValue()));
+        int index = 0;
+        for (int anInt : ints) {
+            if (anInt != 0) {
+                commonIds.add(new Ids(index, anInt));
+            }
+            index++;
         }
         commonIds.sort(Comparator.comparingLong(o -> o.amount));
         return commonIds;
